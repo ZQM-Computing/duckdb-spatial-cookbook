@@ -27,4 +27,3 @@ result = con.execute("""
 print("Pairwise distances (m):")
 print(result)
 con.close()
-""">

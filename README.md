@@ -14,11 +14,13 @@
 
 [![Validate examples](https://github.com/ZQM-Computing/duckdb-spatial-cookbook/actions/workflows/validate.yml/badge.svg)](https://github.com/ZQM-Computing/duckdb-spatial-cookbook/actions/workflows/validate.yml)
 
+## Purpose and scope
+
 A practical **DuckDB Spatial cookbook for analytical geospatial SQL** using GeoJSON, GeoParquet, and CSV without a separate database server. Examples cover spatial joins, nearest-neighbor queries, CRS and EPSG axis-order handling, GeoParquet export, and H3 aggregation on synthetic data. It is suited to GIS analysts and data engineers who need reproducible local analysis; validate memory, file-size, and extension-version assumptions against your workload.
 
 This is the analytical companion to [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook): the same synthetic dataset and the same questions, answered with the embedded engine instead of the server database. Explore in DuckDB, persist and serve from PostGIS — the [pattern guide](docs/pattern-guide.md) maps when each engine earns its place.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
@@ -28,7 +30,7 @@ This is the analytical companion to [postgis-cookbook](https://github.com/ZQM-Co
 
 **Standing:** This repository contains runnable DuckDB Spatial patterns with expected-value checks. CI results apply to the tested commit and environment; they do not establish production deployment or end-to-end integration. This repository is standalone — no other repository or deployment depends on it.
 
-## Quick start
+## Quickstart
 
 ```bash
 git clone https://github.com/ZQM-Computing/duckdb-spatial-cookbook.git
@@ -179,7 +181,7 @@ Maintained by [ZQM Computing](https://github.com/ZQM-Computing). Distilled from 
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial cookbook repos
 
-## Documentation and validation
+## Validation
 
 For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
 

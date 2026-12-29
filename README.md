@@ -123,6 +123,37 @@ All data is synthetic. Coordinates fall around Volusia County, Florida for reali
 - [geospatial-api-reference](https://github.com/ZQM-Computing/geospatial-api-reference) — serving spatial data over REST (OGC API – Features, FastAPI + PostGIS).
 - [qgis-resources](https://github.com/ZQM-Computing/qgis-resources) — the desktop side: QGIS expressions, PyQGIS, styles, QField.
 
+## Prerequisites
+
+- Python 3.12.
+- DuckDB 1.5.6, pinned in [requirements.txt](requirements.txt).
+- The runner regression tests additionally require pytest. The optional interactive CLI path requires the DuckDB CLI installed separately.
+
+## Coordinate reference systems and spatial semantics
+
+The patterns document CRS transformations and the EPSG axis-order trap. Check each dataset's declared CRS and coordinate order before distance, area, or overlay operations; do not assume longitude/latitude coordinates are projected metres. Transform explicitly when a measurement workflow requires a projected CRS. See the coordinate-system pattern and [pattern guide](docs/pattern-guide.md).
+
+## Data provenance and licensing
+
+The bundled examples use synthetic fixtures; no fixture represents observed property, infrastructure, or people. The related PostGIS cookbook uses the companion synthetic dataset and questions, but the two repositories remain independently runnable. Repository code is MIT-licensed; DuckDB, extensions, and any user-supplied datasets retain their own licenses and terms.
+
+## Performance and operational limits
+
+The result-fetch memory benchmark documents specific measurements and comparison methods, not a universal performance guarantee. Query plans, memory use, file sizes, extension versions, geometry complexity, and data volume vary by workload. The CI runner exercises bounded examples and tests; it does not certify production-scale performance or a production deployment.
+
+## Security
+
+Treat input files and database contents as untrusted. Review SQL and file paths before running examples, keep private datasets and credentials out of the repository, and do not expose local analytical files through an unreviewed service. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
+
+## Relationships
+
+- **Companion analytical/database patterns:** [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers server-side spatial SQL; the DuckDB patterns are independently runnable and do not require PostGIS.
+- **Documentation index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the pattern repositories; links do not imply runtime dependencies.
+
+## Maintenance
+
+Maintained by ZQM Computing. The pinned DuckDB dependency and configured CI workflow define the tested example environment. Check current workflow results for the exact commit; a Markdown-only change may not trigger the configured CI because documentation and image paths are ignored.
+
 ## Contributing
 
 Issues and pull requests are welcome. Contributions should keep the suite green via `python scripts/run_examples.py`, state the DuckDB version they were verified on, and keep all data synthetic. See [`CONTRIBUTING.md`](https://github.com/ZQM-Computing/duckdb-spatial-cookbook/blob/main/CONTRIBUTING.md).

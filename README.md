@@ -33,11 +33,18 @@ This is the analytical companion to [postgis-cookbook](https://github.com/ZQM-Co
 ```bash
 git clone https://github.com/ZQM-Computing/duckdb-spatial-cookbook.git
 cd duckdb-spatial-cookbook
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python scripts/run_examples.py
 ```
 
-The runner executes every pattern against a fresh in-memory database and finishes with the checks in `tests/checks.sql` (row counts, join results, distances, transform accuracy, GeoParquet round-trip, H3 cell counts). It runs in CI on every push.
+Requires Python 3.12. The pinned runtime dependency is DuckDB 1.5.6 (see `requirements.txt`). The runner executes every pattern against a fresh in-memory database and finishes with the checks in `tests/checks.sql` (row counts, join results, distances, transform accuracy, GeoParquet round-trip, H3 cell counts). CI also runs the bounded-result-rendering unit tests on the repository's self-hosted Linux runner.
+
+To run the runner regression tests locally, install pytest and execute:
+
+```bash
+python -m pip install pytest
+python -m pytest -q tests/test_runner.py
+```
 
 You can also explore interactively: install the [DuckDB CLI](https://duckdb.org/docs/installation/), open a database, and paste any pattern after running `sql/00_setup.sql`.
 
@@ -47,6 +54,11 @@ Run the patterns in order, or jump straight to the one you need — each is
 a standalone DuckDB example that keeps all data synthetic. Start with the
 [Quick start](#quick-start), then work through [The patterns](#the-patterns)
 and run the examples with `python scripts/run_examples.py`.
+
+**Runner scope:** The convenience runner splits the repository's controlled SQL
+files on semicolon-newline boundaries; it is not a general-purpose SQL parser.
+Use the DuckDB CLI or Python API directly for arbitrary SQL scripts with more
+complex quoting, procedural blocks, or embedded semicolons.
 
 ## The patterns
 

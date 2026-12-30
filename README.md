@@ -14,7 +14,6 @@
 
 [![Validate examples](https://github.com/ZQM-Computing/duckdb-spatial-cookbook/actions/workflows/validate.yml/badge.svg)](https://github.com/ZQM-Computing/duckdb-spatial-cookbook/actions/workflows/validate.yml)
 
-
 ## Purpose and scope
 
 A practical **DuckDB Spatial cookbook for analytical geospatial SQL** using GeoJSON, GeoParquet, and CSV without a separate database server. Examples cover spatial joins, nearest-neighbor queries, CRS and EPSG axis-order handling, GeoParquet export, and H3 aggregation on synthetic data. It is suited to GIS analysts and data engineers who need reproducible local analysis; validate memory, file-size, and extension-version assumptions against your workload.
@@ -78,7 +77,7 @@ You can also explore interactively: install the [DuckDB CLI](https://duckdb.org/
 
 Run the patterns in order, or jump straight to the one you need — each is
 a standalone DuckDB example that keeps all data synthetic. Start with the
-[Quick start](#quick-start), then work through [The patterns](#the-patterns)
+[Quick start](#quickstart), then work through [The patterns](#the-patterns)
 and run the examples with `python scripts/run_examples.py`.
 
 **Runner scope:** The convenience runner splits the repository's controlled SQL
@@ -118,8 +117,6 @@ complex quoting, procedural blocks, or embedded semicolons.
 
 ## Validation
 
-### Validation
-
 For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
 
 The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
@@ -135,8 +132,6 @@ The bundled examples use synthetic fixtures; no fixture represents observed prop
 All data is synthetic. Coordinates fall around Volusia County, Florida for realism; nothing here represents real property, infrastructure, or people.
 
 ## Performance and operational limits
-
-### Performance and operational limits
 
 The result-fetch memory benchmark documents specific measurements and comparison methods, not a universal performance guarantee. Query plans, memory use, file sizes, extension versions, geometry complexity, and data volume vary by workload. The CI runner exercises bounded examples and tests; it does not certify production-scale performance or a production deployment.
 
@@ -157,8 +152,6 @@ This diagnostic uses Python's standard-library `resource` module and currently s
 Treat input files and database contents as untrusted. Review SQL and file paths before running examples, keep private datasets and credentials out of the repository, and do not expose local analytical files through an unreviewed service. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Relationships
-
-### Relationships
 
 - **Companion analytical/database patterns:** [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers server-side spatial SQL; the DuckDB patterns are independently runnable and do not require PostGIS.
 - **Documentation index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the pattern repositories; links do not imply runtime dependencies.
@@ -187,8 +180,6 @@ Treat input files and database contents as untrusted. Review SQL and file paths 
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial cookbook repos
 
 ## Maintenance
-
-### Maintenance
 
 Maintained by ZQM Computing. The pinned DuckDB dependency and configured CI workflow define the tested example environment. Check current workflow results for the exact commit; a Markdown-only change may not trigger the configured CI because documentation and image paths are ignored.
 
